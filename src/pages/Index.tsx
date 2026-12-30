@@ -7,11 +7,16 @@ import useNoButtonDodge from "@/hooks/useNoButtonDodge";
 import valentineBg from "@/assets/valentine-bg.jpg";
 // import createRomanticMusic from "@/lib/romanticMusic";
 import loveSong from "@/assets/song.mp3";
+import OurStory from "./OurStory";
+import Memories from "./Memories";
+import JustCaca from "./JustCaca";
 
-const romanticText = `Every moment with you feels like a beautiful dream I never want to wake up from. You are the reason my heart beats with purpose, the melody in every silence, and the warmth in every cold night. In a world full of ordinary, you are my extraordinary. My love for you is not just a feeling — it's a universe, ever-expanding, infinite, and breathtakingly beautiful.`;
+const introDescription = `I made this little place just for you. It's filled with a few memories, little things I wanted to share, and moments that somehow became special along the way.
+
+Nothing too fancy, just something simple from me to make you smile. So, take your time and enjoy this little journey. ♡`;
 
 const Index = () => {
-  const [phase, setPhase] = useState<"text" | "card" | "question" | "celebration">("text");
+  const [phase, setPhase] = useState<"text" | "card" | "question" | "celebration" | "our-story" | "memories" | "just-caca">("text");
   const [displayedText, setDisplayedText] = useState("");
   const [cardOpen, setCardOpen] = useState(false);
   // const musicRef = useRef<ReturnType<typeof createRomanticMusic> | null>(null);
@@ -28,49 +33,51 @@ const Index = () => {
     };
   }, []);
 
-  // Typewriter effect
+  // Keep the original typewriter effect without automatically advancing.
   useEffect(() => {
     if (phase !== "text") return;
     let i = 0;
     const interval = setInterval(() => {
-      if (i < romanticText.length) {
-        setDisplayedText(romanticText.slice(0, i + 1));
+      if (i < introDescription.length) {
+        setDisplayedText(introDescription.slice(0, i + 1));
         i++;
       } else {
         clearInterval(interval);
-        setTimeout(() => {
-          toast("💌 A special card is waiting for you...", {
-            className: "valentine-toast",
-            duration: 3000,
-          });
-          setTimeout(() => setPhase("card"), 1500);
-        }, 1000);
       }
     }, 40);
     return () => clearInterval(interval);
   }, [phase]);
 
-  const handleOpenCard = () => {
-    setCardOpen(true);
-// Start romantic music
+  const handleBegin = () => {
     if (!musicRef.current) {
       musicRef.current = new Audio(loveSong);
-      musicRef.current.loop = true; // اگر می‌خواهی آهنگ تکرار شود این خط بماند
-      musicRef.current.volume = 0.5; // تنظیم بلندی صدا (بین 0 تا 1)
+      musicRef.current.loop = true;
+      musicRef.current.volume = 0.5;
     }
-    musicRef.current.play().catch(e => console.log("Playback failed:", e));
-    toast("🎵 Can you hear the music of love? 🎶", {
-      className: "valentine-toast",
-      duration: 3000,
-    });
+
+    void musicRef.current.play().then(
+      () => {
+        toast("🎵 Can you hear the music of love? 🎶", {
+          className: "valentine-toast",
+          duration: 3000,
+        });
+      },
+      () => {
+        toast("The music couldn't start, but the journey can still begin.", {
+          className: "valentine-toast",
+          duration: 3000,
+        });
+      },
+    );
+    setPhase("card");
+  };
+
+  const handleOpenCard = () => {
+    setCardOpen(true);
     setTimeout(() => setPhase("question"), 2000);
   };
 
   const handleYes = () => {
-    toast("💖 I LOVE YOU SO MUCH! 💖", {
-      className: "valentine-toast",
-      duration: 4000,
-    });
     setPhase("celebration");
   };
 
@@ -99,26 +106,41 @@ const Index = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="max-w-2xl text-center">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1 }}
-                className="mb-8 text-5xl"
-              >
-                💝
-              </motion.div>
               <motion.h1
-                className="font-display text-3xl md:text-5xl font-bold text-primary mb-8 italic"
+                className="font-display text-2xl md:text-4xl font-bold text-primary mb-2"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.3 }}
               >
-                A Letter From My Heart
+                A Little Something for You 🍬
               </motion.h1>
-              <p className="font-body text-lg md:text-2xl leading-relaxed text-foreground/90">
+              <p className="font-body text-lg md:text-2xl italic text-muted-foreground mb-6">
+                Made with a little thought, and a little smile.
+              </p>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1 }}
+                className="mb-5 text-5xl"
+              >
+                💝
+              </motion.div>
+              <h2 className="font-display text-3xl md:text-5xl font-bold text-primary mb-6">
+                Hey, Caca!
+              </h2>
+              <p className="font-body text-lg md:text-2xl leading-relaxed text-foreground/90 whitespace-pre-line">
                 {displayedText}
                 <span className="inline-block w-0.5 h-6 bg-accent ml-1 animate-pulse" />
               </p>
+              <motion.button
+                type="button"
+                className="mt-8 rounded-xl bg-gradient-to-r from-primary to-rose-glow px-8 py-3 font-display text-lg font-bold text-primary-foreground shadow-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleBegin}
+              >
+                Let's Begin ♡
+              </motion.button>
             </div>
           </motion.div>
         )}
@@ -211,10 +233,10 @@ const Index = () => {
                 🌹
               </motion.div>
               <h2 className="font-display text-3xl md:text-5xl font-bold text-primary mb-4">
-                Will You Be My Valentine?
+                Do You Miss Me? 💗
               </h2>
               <p className="font-body text-lg md:text-xl text-muted-foreground mb-12">
-                And go on the most amazing date with me? 💕
+                Just a tiny bit? 🙈
               </p>
 
               <div className="flex items-center justify-center gap-8 relative">
@@ -233,7 +255,7 @@ const Index = () => {
                   transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
                   onClick={handleYes}
                 >
-                  YES! 💖
+                  YES! 💕
                 </motion.button>
 
                 {/* NO Button - dodges away */}
@@ -247,7 +269,7 @@ const Index = () => {
                   onTouchStart={handleNoHover}
                   onClick={handleNoHover}
                 >
-                  No 😢
+                  No 🙈
                 </motion.button>
               </div>
 
@@ -257,15 +279,54 @@ const Index = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2 }}
               >
-                (Hint: There's really only one correct answer here 😏)
+                Be honest... I won't tell anyone 🤭
               </motion.p>
             </div>
+          </motion.div>
+        )}
+
+        {phase === "our-story" && (
+          <motion.div
+            key="our-story"
+            className="relative z-10 flex min-h-screen items-center justify-center px-4 sm:px-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <OurStory onContinue={() => setPhase("memories")} />
+          </motion.div>
+        )}
+
+        {phase === "memories" && (
+          <motion.div
+            key="memories"
+            className="relative z-10 flex min-h-screen items-center justify-center px-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Memories onNext={() => setPhase("just-caca")} />
+          </motion.div>
+        )}
+
+        {phase === "just-caca" && (
+          <motion.div
+            key="just-caca"
+            className="relative z-10 flex min-h-screen items-center justify-center px-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <JustCaca />
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Celebration */}
-      <Celebration show={phase === "celebration"} />
+      <Celebration
+        show={phase === "celebration"}
+        onContinue={() => setPhase("our-story")}
+      />
     </div>
   );
 };
