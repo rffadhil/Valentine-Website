@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import FloatingHearts from "@/components/FloatingHearts";
@@ -6,22 +6,29 @@ import Celebration from "@/components/Celebration";
 import useNoButtonDodge from "@/hooks/useNoButtonDodge";
 import valentineBg from "@/assets/valentine-bg.jpg";
 // import createRomanticMusic from "@/lib/romanticMusic";
-import loveSong from "@/assets/song.mp3";
+import loveSong from "@/assets/AboutYou.mp3";
 import OurStory from "./OurStory";
 import Memories from "./Memories";
 import JustCaca from "./JustCaca";
+
+const MilesApart = lazy(() => import("./MilesApart"));
+const Letter = lazy(() => import("./Letter"));
 
 const introDescription = `I made this little place just for you. It's filled with a few memories, little things I wanted to share, and moments that somehow became special along the way.
 
 Nothing too fancy, just something simple from me to make you smile. So, take your time and enjoy this little journey. ♡`;
 
 const Index = () => {
-  const [phase, setPhase] = useState<"text" | "card" | "question" | "celebration" | "our-story" | "memories" | "just-caca">("text");
+  const [phase, setPhase] = useState<"text" | "card" | "question" | "celebration" | "our-story" | "memories" | "just-caca" | "miles-apart" | "letter">("text");
   const [displayedText, setDisplayedText] = useState("");
   const [cardOpen, setCardOpen] = useState(false);
   // const musicRef = useRef<ReturnType<typeof createRomanticMusic> | null>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const { noPosition, noScale, handleNoHover } = useNoButtonDodge();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [phase]);
 
   // Cleanup music on unmount
   useEffect(() => {
@@ -74,11 +81,17 @@ const Index = () => {
 
   const handleOpenCard = () => {
     setCardOpen(true);
-    setTimeout(() => setPhase("question"), 2000);
+    setTimeout(() => setPhase("question"), 2200);
   };
 
   const handleYes = () => {
     setPhase("celebration");
+  };
+
+  const handleRestart = () => {
+    setDisplayedText("");
+    setCardOpen(false);
+    setPhase("text");
   };
 
   return (
@@ -165,52 +178,70 @@ const Index = () => {
                 You have a special delivery... 💌
               </motion.h2>
 
-              {!cardOpen ? (
+              <motion.button
+                type="button"
+                className="relative mx-auto block aspect-[3/2] w-[min(82vw,24rem)] rounded-2xl border border-primary/40 bg-gradient-to-br from-card via-[#61283f] to-[#351c34] text-center shadow-[0_24px_70px_-24px_hsl(var(--primary)/0.8)] [perspective:1000px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                initial={{ opacity: 0, y: 22, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={cardOpen ? undefined : { y: -5, scale: 1.025 }}
+                whileTap={cardOpen ? undefined : { scale: 0.98 }}
+                onClick={handleOpenCard}
+                disabled={cardOpen}
+                aria-label={cardOpen ? "Opening your special delivery" : "Open your special delivery"}
+              >
+                <span className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_50%_0%,hsl(var(--rose-glow)/0.28),transparent_65%)]" aria-hidden="true" />
                 <motion.div
-                  className="relative mx-auto w-72 md:w-96 h-48 md:h-64 rounded-xl bg-gradient-to-br from-primary to-rose-glow shadow-2xl animate-pulse-glow cursor-pointer flex items-center justify-center"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleOpenCard}
+                  className="absolute inset-x-[18%] bottom-[8%] z-10 flex h-[78%] flex-col items-center justify-center rounded-t-xl border border-[#e7c7c7]/80 bg-[#fffaf4] text-[#503b3c] shadow-xl"
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={{ opacity: cardOpen ? 1 : 0, y: cardOpen ? -42 : 22 }}
+                  transition={{ duration: 0.75, delay: cardOpen ? 0.25 : 0, ease: "easeOut" }}
+                  aria-hidden="true"
                 >
-                  <div className="text-center">
-                    <p className="text-5xl mb-3">💌</p>
-                    <p className="font-display text-xl text-primary-foreground font-bold">
-                      Tap to Open
-                    </p>
-                    <p className="font-body text-sm text-primary-foreground/70 mt-1">
-                      (with love inside)
-                    </p>
-                  </div>
-                  {/* Decorative hearts */}
-                  {[...Array(4)].map((_, i) => (
-                    <span
-                      key={i}
-                      className="absolute animate-sparkle text-lg"
-                      style={{
-                        top: `${10 + i * 20}%`,
-                        left: i % 2 === 0 ? "5%" : "85%",
-                        animationDelay: `${i * 0.4}s`,
-                      }}
-                    >
-                      ✨
-                    </span>
-                  ))}
+                  <span className="text-4xl">💌</span>
+                  <span className="mt-2 font-display text-sm font-semibold">A little surprise for you</span>
                 </motion.div>
-              ) : (
-                <motion.div
-                  className="relative mx-auto w-72 md:w-96"
-                  initial={{ rotateY: 0 }}
-                  animate={{ rotateY: -170 }}
-                  transition={{ duration: 1.5, ease: "easeOut" }}
-                  style={{ perspective: 800, transformStyle: "preserve-3d", transformOrigin: "left center" }}
+                <motion.span
+                  className="absolute inset-x-0 top-0 z-30 h-[58%] origin-top border-b border-primary-foreground/15 bg-gradient-to-b from-[#a84462] to-[#77304d] shadow-lg"
+                  style={{
+                    clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                    transformOrigin: "top center",
+                    transformStyle: "preserve-3d",
+                    backfaceVisibility: "hidden",
+                  }}
+                  animate={{ rotateX: cardOpen ? -175 : 0 }}
+                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden="true"
+                />
+                <motion.span
+                  className="absolute inset-x-0 bottom-0 z-20 h-[65%] bg-gradient-to-br from-[#85324f] to-[#54243f]"
+                  style={{ clipPath: "polygon(0 0, 50% 70%, 100% 0, 100% 100%, 0 100%)" }}
+                  animate={{ opacity: cardOpen ? 0 : 1, y: cardOpen ? 24 : 0 }}
+                  transition={{ duration: 0.45, delay: cardOpen ? 0.18 : 0 }}
+                  aria-hidden="true"
+                />
+                <motion.span
+                  className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center"
+                  animate={{ opacity: cardOpen ? 0 : 1, y: cardOpen ? 10 : 0 }}
+                  transition={{ duration: 0.25 }}
+                  aria-hidden="true"
                 >
-                  <div className="w-full h-48 md:h-64 rounded-xl bg-gradient-to-br from-primary to-rose-glow shadow-2xl flex items-center justify-center">
-                    <p className="font-display text-2xl text-primary-foreground">
-                      Opening... 💕
-                    </p>
-                  </div>
-                </motion.div>
-              )}
+                  <motion.span
+                    className="mb-3 grid h-16 w-16 place-items-center rounded-full border border-accent/50 bg-background/30 text-4xl shadow-[0_0_30px_hsl(var(--accent)/0.3)] backdrop-blur-sm"
+                    animate={{ y: [0, -4, 0], rotate: [0, 3, 0] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    💌
+                  </motion.span>
+                  <span className="font-display text-xl font-bold text-primary-foreground sm:text-2xl">
+                    Tap to Open
+                  </span>
+                  <span className="mt-1 font-body text-sm text-primary-foreground/75">
+                    A little love, just for you
+                  </span>
+                </motion.span>
+                <span className="pointer-events-none absolute left-6 top-6 z-40 text-accent" aria-hidden="true">✦</span>
+                <span className="pointer-events-none absolute right-8 top-10 z-40 text-primary-foreground/70" aria-hidden="true">✧</span>
+              </motion.button>
             </div>
           </motion.div>
         )}
@@ -317,7 +348,37 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <JustCaca />
+            <JustCaca onNext={() => setPhase("miles-apart")} />
+          </motion.div>
+        )}
+
+        {phase === "miles-apart" && (
+          <motion.div
+            key="miles-apart"
+            className="relative z-10 flex min-h-screen items-center justify-center px-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Suspense fallback={null}>
+              <MilesApart onNext={() => setPhase("letter")} />
+            </Suspense>
+          </motion.div>
+        )}
+
+        {phase === "letter" && (
+          <motion.div
+            key="letter"
+            className="relative z-10 flex min-h-screen items-center justify-center px-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Suspense fallback={null}>
+              <Letter onRestart={handleRestart} />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>

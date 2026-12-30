@@ -52,11 +52,11 @@ const memories: MemoryPhoto[] = [
 ];
 
 const tilts = [
-  "-rotate-2 sm:rotate-1",
-  "rotate-2 sm:-rotate-2",
-  "-rotate-1 sm:rotate-2",
-  "rotate-2 sm:rotate-1",
-  "-rotate-2 sm:-rotate-1",
+  "-rotate-[8deg] sm:-rotate-[7deg]",
+  "rotate-[4deg] sm:rotate-0",
+  "-rotate-[4deg] sm:rotate-[8deg]",
+  "rotate-[6deg] sm:-rotate-[7deg]",
+  "rotate-0 sm:rotate-[8deg]",
 ];
 
 const Memories = ({ onNext }: MemoriesProps) => {
@@ -90,12 +90,12 @@ const Memories = ({ onNext }: MemoriesProps) => {
           </p>
         </motion.div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-4 items-start gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-6 lg:gap-x-8">
           {memories.map((memory, index) => (
             <motion.button
               key={memory.title}
               type="button"
-              className="group relative mx-auto block w-full max-w-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              className={`group relative col-span-2 mx-auto block w-full max-w-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background ${index === 4 ? "col-start-2 lg:col-start-4" : index === 3 ? "lg:col-start-2" : ""}`}
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12 + index * 0.1, ease: "easeOut" }}
