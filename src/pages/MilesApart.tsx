@@ -1,3 +1,5 @@
+/** @format */
+
 import { motion } from "framer-motion";
 
 interface MilesApartProps {
@@ -18,16 +20,38 @@ const PlaceCard = ({ location, icon, tone, delay }: PlaceCardProps) => (
     animate={{ opacity: 1, y: 0, scale: 1 }}
     transition={{ duration: 0.65, delay, ease: "easeOut" }}
   >
-    <div className={`relative isolate flex h-36 items-center justify-center overflow-hidden rounded-[1.25rem] bg-gradient-to-br ${tone} sm:h-40`}>
-      <span className="absolute left-[18%] top-5 h-2 w-2 rounded-full bg-cream/80 shadow-[0_0_12px_hsl(var(--cream)/0.8)]" aria-hidden="true" />
-      <span className="absolute right-[22%] top-9 h-1.5 w-1.5 rounded-full bg-cream/70 shadow-[0_0_10px_hsl(var(--cream)/0.8)]" aria-hidden="true" />
-      <span className="absolute left-[32%] top-12 h-1 w-1 rounded-full bg-cream/60" aria-hidden="true" />
-      <span className="absolute -bottom-9 -left-3 h-24 w-[65%] -rotate-6 rounded-[50%] bg-background/30 blur-[1px]" aria-hidden="true" />
-      <span className="absolute -bottom-11 -right-4 h-28 w-[70%] rotate-6 rounded-[50%] bg-background/45 blur-[1px]" aria-hidden="true" />
+    <div
+      className={`relative isolate flex h-36 items-center justify-center overflow-hidden rounded-[1.25rem] bg-gradient-to-br ${tone} sm:h-40`}
+    >
+      <span
+        className="absolute left-[18%] top-5 h-2 w-2 rounded-full bg-cream/80 shadow-[0_0_12px_hsl(var(--cream)/0.8)]"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute right-[22%] top-9 h-1.5 w-1.5 rounded-full bg-cream/70 shadow-[0_0_10px_hsl(var(--cream)/0.8)]"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute left-[32%] top-12 h-1 w-1 rounded-full bg-cream/60"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -bottom-9 -left-3 h-24 w-[65%] -rotate-6 rounded-[50%] bg-background/30 blur-[1px]"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute -bottom-11 -right-4 h-28 w-[70%] rotate-6 rounded-[50%] bg-background/45 blur-[1px]"
+        aria-hidden="true"
+      />
       <motion.span
         className="relative z-10 grid h-20 w-20 place-items-center rounded-full border border-cream/25 bg-background/25 text-5xl shadow-[0_0_36px_hsl(var(--primary)/0.25)] backdrop-blur-sm sm:h-24 sm:w-24 sm:text-6xl"
         animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 4.5, delay, repeat: Infinity, ease: "easeInOut" }}
+        transition={{
+          duration: 4.5,
+          delay,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         aria-hidden="true"
       >
         {icon}
@@ -48,7 +72,13 @@ const RouteConnector = () => (
       aria-hidden="true"
     >
       <defs>
-        <filter id="route-glow-mobile" x="-100%" y="-20%" width="300%" height="140%">
+        <filter
+          id="route-glow-mobile"
+          x="-100%"
+          y="-20%"
+          width="300%"
+          height="140%"
+        >
           <feGaussianBlur stdDeviation="4" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
@@ -65,7 +95,10 @@ const RouteConnector = () => (
         filter="url(#route-glow-mobile)"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: [0.55, 1, 0.55] }}
-        transition={{ pathLength: { duration: 1.4, delay: 0.35 }, opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
+        transition={{
+          pathLength: { duration: 1.4, delay: 0.35 },
+          opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" },
+        }}
       />
       <circle cx="50" cy="5" r="4" fill="hsl(var(--gold-light))" />
       <circle cx="50" cy="195" r="4" fill="hsl(var(--blush))" />
@@ -78,7 +111,13 @@ const RouteConnector = () => (
       aria-hidden="true"
     >
       <defs>
-        <filter id="route-glow-desktop" x="-20%" y="-100%" width="140%" height="300%">
+        <filter
+          id="route-glow-desktop"
+          x="-20%"
+          y="-100%"
+          width="140%"
+          height="300%"
+        >
           <feGaussianBlur stdDeviation="4" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
@@ -95,14 +134,21 @@ const RouteConnector = () => (
         filter="url(#route-glow-desktop)"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: [0.55, 1, 0.55] }}
-        transition={{ pathLength: { duration: 1.4, delay: 0.35 }, opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
+        transition={{
+          pathLength: { duration: 1.4, delay: 0.35 },
+          opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" },
+        }}
       />
       <circle cx="6" cy="80" r="5" fill="hsl(var(--gold-light))" />
       <circle cx="234" cy="80" r="5" fill="hsl(var(--blush))" />
     </svg>
     <motion.span
       className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xl text-accent sm:text-2xl"
-      animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.7, 1, 0.7], rotate: [0, 12, 0] }}
+      animate={{
+        scale: [0.9, 1.12, 0.9],
+        opacity: [0.7, 1, 0.7],
+        rotate: [0, 12, 0],
+      }}
       transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
       aria-hidden="true"
     >
@@ -146,7 +192,12 @@ const MilesApart = ({ onNext }: MilesApartProps) => (
       <motion.span
         className="pointer-events-none absolute -right-2 bottom-12 hidden text-xl text-accent sm:block"
         animate={{ opacity: [0.4, 1, 0.4], rotate: [0, 30, 0] }}
-        transition={{ duration: 4, delay: 0.7, repeat: Infinity, ease: "easeInOut" }}
+        transition={{
+          duration: 4,
+          delay: 0.7,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
         aria-hidden="true"
       >
         ✦
@@ -154,14 +205,14 @@ const MilesApart = ({ onNext }: MilesApartProps) => (
 
       <div className="grid grid-cols-1 items-center gap-y-3 sm:grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)] sm:gap-y-0">
         <PlaceCard
-          location="Bogor — Api 🔥"
+          location="Bogor - Api 🔥"
           icon="🔥"
           tone="from-[#5a2939] via-[#41233d] to-[#29213a]"
           delay={0.2}
         />
         <RouteConnector />
         <PlaceCard
-          location="Magelang — Caca 🍬"
+          location="Magelang - Caca 🍬"
           icon="🍬"
           tone="from-[#49304e] via-[#382843] to-[#29213a]"
           delay={0.45}
@@ -175,9 +226,9 @@ const MilesApart = ({ onNext }: MilesApartProps) => (
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.65, delay: 0.75 }}
     >
-      Somewhere between Bogor and Magelang, we&apos;re each making our own little
-      memories. Even from different places, it&apos;s nice knowing there&apos;s
-      someone I can still share stories with.
+      Somewhere between Bogor and Magelang, we&apos;re each making our own
+      little memories. Even from different places, it&apos;s nice knowing
+      there&apos;s someone I can still share stories with.
     </motion.p>
 
     <motion.div

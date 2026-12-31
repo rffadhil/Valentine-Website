@@ -1,3 +1,5 @@
+/** @format */
+
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -72,8 +74,8 @@ const Celebration = ({ show, onContinue }: CelebrationProps) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2 }}
             >
-              Before we get to the photos and little surprises, let's go back to where this little
-              story began — back in our SMK and pondok days.
+              Before we get to the photos and little surprises, let's go back to
+              where this little story began - back in our SMK and pondok days.
             </motion.p>
             <motion.p
               className="font-display text-2xl md:text-3xl italic text-accent mb-8"
@@ -102,7 +104,11 @@ const Celebration = ({ show, onContinue }: CelebrationProps) => {
                 <motion.span
                   key={i}
                   animate={{ y: [0, -10, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.2 }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 1.5,
+                    delay: i * 0.2,
+                  }}
                 >
                   {emoji}
                 </motion.span>

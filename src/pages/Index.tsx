@@ -24,7 +24,7 @@ const Index = () => {
   const [cardOpen, setCardOpen] = useState(false);
   // const musicRef = useRef<ReturnType<typeof createRomanticMusic> | null>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
-  const { noPosition, noScale, handleNoHover } = useNoButtonDodge();
+  const { noPosition, noScale, handleNoClick } = useNoButtonDodge();
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -296,9 +296,7 @@ const Index = () => {
                     transform: `translate(${noPosition.x}px, ${noPosition.y}px) scale(${noScale})`,
                     transition: "transform 0.3s ease-out",
                   }}
-                  onMouseEnter={handleNoHover}
-                  onTouchStart={handleNoHover}
-                  onClick={handleNoHover}
+                  onClick={handleNoClick}
                 >
                   No 🙈
                 </motion.button>

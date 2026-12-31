@@ -19,7 +19,7 @@ const useNoButtonDodge = () => {
   const [noAttempts, setNoAttempts] = useState(0);
   const [noScale, setNoScale] = useState(1);
 
-  const handleNoHover = useCallback(() => {
+  const handleNoClick = useCallback(() => {
     const newX = (Math.random() - 0.5) * 300;
     const newY = (Math.random() - 0.5) * 200;
     setNoPosition({ x: newX, y: newY });
@@ -33,7 +33,7 @@ const useNoButtonDodge = () => {
     });
   }, []);
 
-  return { noPosition, noAttempts, noScale, handleNoHover };
+  return { noPosition, noAttempts, noScale, handleNoClick };
 };
 
 export default useNoButtonDodge;
